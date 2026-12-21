@@ -1,0 +1,68 @@
+# Pages CMS（管理画面）の設定
+media:
+  input: site/images/uploads
+  output: /images/uploads
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: works
+    label: 施工事例
+    type: collection
+    path: content/works
+    view:
+      fields: [title, category, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: タイトル, type: string, required: true, description: "例：築30年のタイル浴室をユニットバスに" }
+      - { name: date, label: 完成日, type: date, required: true }
+      - { name: draft, label: 下書き（オンにするとサイトに出ません）, type: boolean, default: false }
+      - { name: area, label: 地域, type: string, description: "例：うるま市石川（番地や家が特定できる情報は書かない）" }
+      - name: category
+        label: 工事の場所
+        type: select
+        required: true
+        options:
+          values: [キッチン, 浴室, トイレ, 洗面台, その他]
+      - { name: period, label: 工期, type: string, description: "例：4日間" }
+      - { name: cost, label: 費用の目安, type: string, description: "例：約100万円（出さない場合は空欄）" }
+      - { name: cover, label: 一覧に出す写真, type: image, description: "空欄なら施工後の1枚目を使います" }
+      - { name: before, label: 施工前の写真, type: image, list: true }
+      - { name: after, label: 施工後の写真, type: image, list: true }
+      - { name: worry, label: ご相談のきっかけ・お悩み, type: text }
+      - { name: body, label: ご提案と施工内容, type: rich-text }
+      - { name: voice, label: お客様の声, type: text, description: "掲載のご了承をいただいた場合のみ" }
+      - { name: description, label: 検索結果に出る説明文（任意）, type: text, description: "空欄ならお悩み欄から自動で作ります" }
+      - { name: slug, label: ページのURL（任意・半角英数字）, type: string, description: "例：uruma-bath-01 → work-uruma-bath-01.html。空欄なら自動で決まります。公開後は変えないでください" }
+
+  - name: blog
+    label: ブログ・お知らせ
+    type: collection
+    path: content/blog
+    view:
+      fields: [title, category, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: タイトル, type: string, required: true }
+      - { name: date, label: 日付, type: date, required: true }
+      - { name: draft, label: 下書き（オンにするとサイトに出ません）, type: boolean, default: false }
+      - name: category
+        label: カテゴリー
+        type: select
+        required: true
+        options:
+          values:
+            - { value: blog, label: 代表ブログ }
+            - { value: tips, label: お役立ち情報 }
+            - { value: news, label: お知らせ }
+      - { name: cover, label: アイキャッチ写真, type: image }
+      - { name: description, label: 一覧に出す紹介文, type: text }
+      - { name: body, label: 本文, type: rich-text, description: "本文が空のお知らせは、一覧に紹介文だけが表示されます" }
+      - { name: slug, label: ページのURL（任意・半角英数字）, type: string, description: "例：toilet-koukan → blog-toilet-koukan.html。空欄なら自動で決まります。公開後は変えないでください" }
