@@ -128,7 +128,7 @@ ${w.cover_ ? `<img src="${esc(img(w.cover_))}" alt="${esc(w.title)}" loading="la
 ${label("COMING SOON")}
 <h2 style="margin: 12px 0 16px; font-size: clamp(22px, 2.6vw, 26px); font-weight: 700; color: #15364B">施工事例は、ただいま準備中です</h2>
 <p style="margin: 0 auto; max-width: 620px; font-size: 15px">工事が完了し、お客様のご了承をいただいた事例から順に掲載していきます。Instagram もあわせてご覧ください。</p>
-<a href="https://www.instagram.com/tiera8_const/" style="display: inline-flex; align-items: center; margin-top: 28px; min-height: 52px; padding: 0 28px; border: 1px solid #15364B; border-radius: 3px; font-size: 14px; font-weight: 500; letter-spacing: 0.1em; text-decoration: none">Instagram を見る →</a>
+<a href="https://www.instagram.com/tieraconst8/" style="display: inline-flex; align-items: center; margin-top: 28px; min-height: 52px; padding: 0 28px; border: 1px solid #15364B; border-radius: 3px; font-size: 14px; font-weight: 500; letter-spacing: 0.1em; text-decoration: none">Instagram を見る →</a>
 </div><div id="posts" hidden></div><p id="noPosts" hidden></p>`;
   const f = path.join(DIST, "works.html");
   fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("<!--WORKS_LIST-->", html));
